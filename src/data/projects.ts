@@ -10,6 +10,7 @@ export interface EngineeringProject {
   stack: string[];
   highlight: string;
   url: string;
+  liveUrl?: string;
 }
 
 export const GITHUB_USER = 'chandra192425037';
@@ -51,6 +52,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['Python', 'Flask', 'scikit-learn', 'React', 'Chrome MV3'],
     highlight: '55/45 Static-Dynamic Risk Engine + SHAP',
     url: `https://github.com/${GITHUB_USER}/TINS-PROJECT`,
+    liveUrl: 'http://127.0.0.1:5001',
   },
   {
     repo: 'CNS-PROJECT',
@@ -62,6 +64,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['Flask', 'PyCryptodome', 'SQLAlchemy', 'Bootstrap', 'Pytest'],
     highlight: '56 Verified Cryptographic & Security Tests',
     url: `https://github.com/${GITHUB_USER}/CNS-PROJECT`,
+    liveUrl: 'http://127.0.0.1:5002',
   },
   {
     repo: 'ML-PROJECT',
@@ -84,6 +87,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'NumPy', 'React', 'TypeScript', 'SQLite'],
     highlight: 'Predictive Auto-Scaler vs Reactive HPA',
     url: `https://github.com/${GITHUB_USER}/CLOUD-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8001',
   },
   {
     repo: 'CV-PROJECT',
@@ -95,6 +99,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'Pillow', 'NumPy', 'React', 'TypeScript'],
     highlight: 'Live Frame Upload + Edge Gradient Map',
     url: `https://github.com/${GITHUB_USER}/CV-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8002',
   },
   {
     repo: 'FODS-PROJECT',
@@ -106,6 +111,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'Pandas', 'scikit-learn', 'React', 'Tailwind'],
     highlight: 'CSV Ingestion + 21-Day Error Tracking',
     url: `https://github.com/${GITHUB_USER}/FODS-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8003',
   },
   {
     repo: 'DSA-PROJECT',
@@ -117,6 +123,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'Tailwind'],
     highlight: 'Exact Graph + DP Optimization Suite',
     url: `https://github.com/${GITHUB_USER}/DSA-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8004',
   },
   {
     repo: 'OS-PROJECT',
@@ -128,6 +135,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'NumPy', 'React', 'TypeScript', 'Tailwind'],
     highlight: 'Gantt Trace + Belady Optimal Benchmark',
     url: `https://github.com/${GITHUB_USER}/OS-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8005',
   },
   {
     repo: 'DBMS-PROJECT',
@@ -139,6 +147,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'SQLite', 'React', 'TypeScript', 'Tailwind'],
     highlight: 'Live EXPLAIN Plan + ACID Rollback Audit',
     url: `https://github.com/${GITHUB_USER}/DBMS-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8006',
   },
   {
     repo: 'CN-PROJECT',
@@ -150,6 +159,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'scikit-learn', 'React', 'TypeScript', 'Tailwind'],
     highlight: 'TLS Entropy Classifier + OSPF Cost Router',
     url: `https://github.com/${GITHUB_USER}/CN-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8007',
   },
   {
     repo: 'SE-PROJECT',
@@ -161,6 +171,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'scikit-learn', 'React', 'TypeScript', 'Tailwind'],
     highlight: 'Automated CI Merge-Gate Scoring',
     url: `https://github.com/${GITHUB_USER}/SE-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8008',
   },
   {
     repo: 'AI-PROJECT',
@@ -172,6 +183,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'Tailwind'],
     highlight: 'Explainable Inference Trace + A* Dispatch',
     url: `https://github.com/${GITHUB_USER}/AI-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8009',
   },
   {
     repo: 'COMPILER-PROJECT',
@@ -183,6 +195,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'Tailwind'],
     highlight: 'Static Taint Audit + TAC Constant Folding',
     url: `https://github.com/${GITHUB_USER}/COMPILER-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8010',
   },
   {
     repo: 'BEEE-PROJECT',
@@ -194,5 +207,6 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['FastAPI', 'scikit-learn', 'React', 'TypeScript', 'ESP32'],
     highlight: 'THD Power-Factor + ML Fault Classifier',
     url: `https://github.com/${GITHUB_USER}/BEEE-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8011',
   },
 ];

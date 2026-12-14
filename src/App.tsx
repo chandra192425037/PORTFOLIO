@@ -235,15 +235,27 @@ export default function App() {
                   ))}
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-zinc-400 font-mono truncate max-w-[190px]">{proj.highlight}</span>
-                  <a
-                    href={proj.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#c8ff32] hover:underline shrink-0"
-                  >
-                    Repo <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  <span className="text-zinc-400 font-mono truncate max-w-[155px]">{proj.highlight}</span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:underline"
+                      >
+                        Live <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    <a
+                      href={proj.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[#c8ff32] hover:underline"
+                    >
+                      Repo <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </HolographicCard>
