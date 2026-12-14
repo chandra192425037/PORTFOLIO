@@ -76,6 +76,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     stack: ['Python', 'scikit-learn', 'Pandas', 'Streamlit', 'Plotly'],
     highlight: 'Zero-Leakage Assertions + Big-O Telemetry',
     url: `https://github.com/${GITHUB_USER}/ML-PROJECT`,
+    liveUrl: 'http://127.0.0.1:8012',
   },
   {
     repo: 'CLOUD-PROJECT',
