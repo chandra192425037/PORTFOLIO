@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ChromeText } from './ChromeText';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LETTERS = "LET'S BUILD".split('');
-
 /**
- * Stage 5 F) CLOSING "LET'S BUILD":
- * - Full-bleed /assets/closing-loop-pp.mp4 (poster /assets/closing.png, subject on right third)
- * - Mobile <768px falls back to poster image
- * - Giant chrome-white "LET'S BUILD" (~11vw) on left empty red space, revealed letter by letter on scroll-enter
- * - Slow push-in scale 1 -> 1.06, vignette, subtle film grain, side captions
+ * Fix 3 CLOSING "LET'S BUILD":
+ * - Section padding-top = nav height + 24px (100px) so head is never cropped by navbar
+ * - Image/video: object-fit: cover; object-position: 70% 8%
+ * - Bottom smeared bumper/wheel patches hidden via mask-image: linear-gradient(#000 65%, transparent 98%)
+ * - "LET'S BUILD" stays strictly on ONE line (white-space: nowrap; clamp(56px, 10.5vw, 190px)),
+ *   left-aligned with padding-left: 6vw, vertically centered, via leaf-character <ChromeText>
  */
 export function ClosingShot() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -36,12 +36,11 @@ export function ClosingShot() {
     const ctx = gsap.context(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      // Slow push-in scale 1 -> 1.06 on scroll
       gsap.fromTo(
         media,
         { scale: 1 },
         {
-          scale: 1.06,
+          scale: 1.05,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
@@ -52,16 +51,13 @@ export function ClosingShot() {
         },
       );
 
-      // Letter-by-letter reveal on scroll-enter
-      const charEls = word.querySelectorAll<HTMLElement>('.closing-char');
       gsap.fromTo(
-        charEls,
-        { y: '105%', opacity: 0 },
+        word,
+        { x: -32, opacity: 0 },
         {
-          y: '0%',
+          x: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.045,
+          duration: 0.85,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: section,
@@ -77,22 +73,31 @@ export function ClosingShot() {
 
   const usePosterOnly = isMobile || videoFailed;
 
+  const mediaStyle: React.CSSProperties = {
+    objectFit: 'cover',
+    objectPosition: '70% 8%',
+    WebkitMaskImage: 'linear-gradient(#000 65%, transparent 98%)',
+    maskImage: 'linear-gradient(#000 65%, transparent 98%)',
+  };
+
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 w-full h-[74vh] min-h-[500px] max-h-[780px] overflow-hidden bg-[#050505] flex items-center"
+      style={{ paddingTop: '100px' }}
+      className="relative z-10 w-full h-[80vh] min-h-[540px] max-h-[820px] overflow-hidden bg-[#050505] flex items-center"
     >
-      {/* Slow push-in full-bleed background video / poster */}
+      {/* Full-bleed background video / poster with top headroom below fixed navbar and lower fade */}
       <div
         ref={mediaRef}
-        className="pointer-events-none absolute inset-0 w-full h-full will-change-transform"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-[76px] will-change-transform"
       >
         {usePosterOnly ? (
           <img
             src={`${import.meta.env.BASE_URL}assets/closing.png`}
             alt="Closing editorial studio frame"
             loading="lazy"
-            className="w-full h-full object-cover object-right"
+            style={mediaStyle}
+            className="w-full h-full"
           />
         ) : (
           <video
@@ -103,52 +108,46 @@ export function ClosingShot() {
             muted
             playsInline
             onError={() => setVideoFailed(true)}
-            className="w-full h-full object-cover object-right"
+            style={mediaStyle}
+            className="w-full h-full"
           />
         )}
       </div>
 
-      {/* Left readability vignette + top/bottom cinema fades */}
+      {/* Vignette & subtle film grain */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 68% 48%, transparent 25%, rgba(5,5,5,0.68) 92%)',
+            'radial-gradient(ellipse 85% 90% at 68% 45%, transparent 25%, rgba(5,5,5,0.72) 95%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#050505] to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] to-transparent"
+        className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay"
+        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}assets/grain.png)` }}
       />
 
-      {/* Giant Chrome-White "LET'S BUILD" (~11vw) on left empty red space */}
+      {/* Giant single-line "LET'S BUILD" left-aligned at 6vw */}
       <div
         ref={wordRef}
-        className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 select-none"
+        style={{ paddingLeft: '6vw', paddingRight: '6vw' }}
+        className="relative z-10 w-full select-none flex flex-col justify-center"
       >
-        <div className="max-w-[66%] sm:max-w-[60%]">
-          <div className="flex flex-wrap items-baseline leading-[0.88] tracking-[-0.05em]">
-            {LETTERS.map((ch, idx) => (
-              <span key={idx} className="inline-block overflow-hidden">
-                <span className="closing-char inline-block chrome-text text-[clamp(3rem,11vw,10.5rem)] font-black uppercase">
-                  {ch === ' ' ? '\u00A0' : ch}
-                </span>
-              </span>
-            ))}
-          </div>
-          <p className="mt-4 font-mono-tech text-xs uppercase tracking-[0.22em] text-white/80">
-            07 · NEXT CHAPTER · READY TO SHIP
-          </p>
-        </div>
+        <h2
+          style={{ fontSize: 'clamp(56px, 9.2vw, 165px)' }}
+          className="font-black uppercase leading-[0.88] tracking-[-0.045em] whitespace-nowrap"
+        >
+          <ChromeText text="LET'S BUILD" nowrap />
+        </h2>
+        <p className="mt-4 font-mono-tech text-xs uppercase tracking-[0.22em] text-white/80">
+          07 · NEXT CHAPTER · READY TO SHIP
+        </p>
       </div>
 
       {/* Side Micro-Quotes */}
-      <div className="pointer-events-none hidden md:flex absolute inset-x-10 bottom-10 z-20 justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/75">
+      <div className="pointer-events-none hidden md:flex absolute inset-x-10 bottom-8 z-20 justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/75">
         <div className="space-y-1">
           <div>IDEAS · MODELS · REAL IMPACT</div>
           <div className="text-[#FF4D2E]">SAVEETHA · CHENNAI</div>

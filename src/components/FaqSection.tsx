@@ -1,3 +1,5 @@
+import { ChromeText } from './ChromeText';
+
 const FAQS = [
   {
     q: 'What kind of AI systems do you specialize in?',
@@ -25,8 +27,8 @@ export function FaqSection() {
             06 · FAQ
           </div>
           <div className="overflow-hidden">
-            <h2 className="split-heading chrome-text text-3xl sm:text-5xl font-black tracking-[-0.03em]">
-              Quick Answers
+            <h2 className="split-heading text-3xl sm:text-5xl font-black tracking-[-0.03em]">
+              <ChromeText text="Quick Answers" />
             </h2>
           </div>
         </div>

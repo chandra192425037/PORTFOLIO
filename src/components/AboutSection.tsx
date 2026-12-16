@@ -1,8 +1,12 @@
 import { PORTFOLIO_PROFILE } from '../data/projects';
+import { ChromeText } from './ChromeText';
 
 /**
  * 3) INTRO SECTION:
- * Giant chrome "Intro" on the left, glass card with bio + stats on the right.
+ * - Left column: Chrome "Intro" heading via <ChromeText> (zero gray box),
+ *   plus halftone sunglasses portrait (/assets/portrait-hero.png) cleanly positioned in the
+ *   empty left area below it with mix-blend-mode: screen & radial fade mask.
+ * - Right column: Glass bio & stats card.
  */
 export function AboutSection() {
   return (
@@ -11,16 +15,33 @@ export function AboutSection() {
       className="relative z-10 px-6 sm:px-10 py-24 sm:py-32 max-w-[1380px] mx-auto border-t border-white/[0.08]"
     >
       <div className="cinema-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 flex flex-col">
           <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#FF4D2E] mb-3">
             02 · PROFILE
           </div>
-          <h2 className="chrome-text text-[clamp(3.4rem,8.5vw,7.2rem)] font-black tracking-[-0.045em] leading-[0.88]">
-            Intro
+          <h2 className="text-[clamp(3.4rem,8.5vw,7.2rem)] font-black tracking-[-0.045em] leading-[0.88]">
+            <ChromeText text="Intro" />
           </h2>
+
+          {/* Halftone sunglasses portrait in empty left area */}
+          <div className="relative mt-6 w-full max-w-[340px] mx-auto lg:mx-0">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/portrait-hero.png`}
+              alt="G Chandravardhan Reddy halftone sunglasses portrait"
+              loading="lazy"
+              className="w-full h-auto object-contain select-none contrast-125"
+              style={{
+                mixBlendMode: 'screen',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 55% 60% at 50% 45%, #000 55%, transparent 100%)',
+                maskImage:
+                  'radial-gradient(ellipse 55% 60% at 50% 45%, #000 55%, transparent 100%)',
+              }}
+            />
+          </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 lg:pt-8">
           <div className="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.1] p-7 sm:p-10 space-y-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
             <p className="text-lg sm:text-2xl font-medium text-white leading-snug tracking-tight">
               I&apos;m{' '}

@@ -36,6 +36,15 @@ export default function App() {
 
     lenis.on('scroll', ScrollTrigger.update);
 
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const targetEl = document.querySelector(window.location.hash);
+      if (targetEl instanceof HTMLElement) {
+        window.setTimeout(() => {
+          lenis.scrollTo(targetEl, { immediate: true });
+        }, 60);
+      }
+    }
+
     const loop = (t: number) => {
       lenis.raf(t);
       raf = requestAnimationFrame(loop);
@@ -130,8 +139,10 @@ export default function App() {
         <RedFlashDivider />
         <FaqSection />
         <RedFlashDivider />
-        <ClosingShot />
-        <ContactSection onReplayHero={handleReplayHero} />
+        <div id="contact">
+          <ClosingShot />
+          <ContactSection onReplayHero={handleReplayHero} />
+        </div>
       </main>
 
       <footer className="relative z-10 px-6 sm:px-10 py-8 border-t border-white/[0.08] bg-[#050505]">

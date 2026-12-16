@@ -10,6 +10,7 @@ import {
   MoveHorizontal,
   X,
 } from 'lucide-react';
+import { ChromeText } from './ChromeText';
 import type { EngineeringProject } from '../data/projects';
 
 const CATEGORIES = [
@@ -205,8 +206,8 @@ export function CurvedProjectsGallery({
             05 · SELECTED WORK
           </div>
           <div className="overflow-hidden">
-            <h2 className="split-heading chrome-text text-[clamp(2.5rem,6.5vw,5.4rem)] font-black tracking-[-0.04em] leading-[0.92]">
-              Featured Engineering
+            <h2 className="split-heading text-[clamp(2.5rem,6.5vw,5.4rem)] font-black tracking-[-0.04em] leading-[0.92]">
+              <ChromeText text="Featured Engineering" />
             </h2>
           </div>
         </div>

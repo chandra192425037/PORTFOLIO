@@ -41,8 +41,8 @@ export function ContactSection({ onReplayHero }: { onReplayHero: () => void }) {
 
   return (
     <section
-      id="contact"
-      className="relative z-10 px-6 sm:px-10 pt-24 sm:pt-32 pb-16 max-w-[1380px] mx-auto border-t border-white/[0.08]"
+      id="contact-form"
+      className="relative z-10 px-6 sm:px-10 pt-20 sm:pt-28 pb-16 max-w-[1380px] mx-auto border-t border-white/[0.08]"
     >
       <div className="cinema-reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-6 space-y-6">

@@ -145,11 +145,12 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
 
     tl.to(stroke, { opacity: 0, scaleY: 0.4, duration: 0.4, ease: 'power2.in' }, 2.65);
 
-    // t3.4 to t4.2: subtle shine pulse directly on letter glow (zero rectangle wrapper!)
+    // t3.4 to t4.2: subtle shine pulse via opacity on separate glow nodes (no filter on background-clip:text!)
+    const glowEls = Array.from(lettersWrap.querySelectorAll<HTMLElement>('.intro-letter-glow'));
     tl.to(
-      letterEls,
+      glowEls,
       {
-        filter: 'drop-shadow(0 0 38px rgba(255,255,255,0.55)) brightness(1.22)',
+        opacity: 0.95,
         duration: 0.4,
         stagger: 0.05,
         yoyo: true,
@@ -263,18 +264,32 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
         style={{ perspective: '1000px', background: 'transparent' }}
         className="relative w-full px-3 flex items-center justify-center bg-transparent"
       >
-        <div className="flex items-center justify-center gap-[0.02em] bg-transparent">
+        <div
+          className="flex items-center justify-center gap-[0.02em]"
+          style={{ isolation: 'isolate', background: 'transparent' }}
+        >
           {chars.map((ch, idx) => (
             <span
               key={idx}
               style={{
                 transformStyle: 'preserve-3d',
                 fontSize: 'clamp(56px, 14vw, 230px)',
-                backgroundColor: 'transparent',
+                background: 'transparent',
               }}
-              className="intro-letter inline-block chrome-text font-black tracking-[-0.04em] leading-none"
+              className="intro-letter relative inline-block font-black tracking-[-0.04em] leading-none"
             >
-              {ch}
+              <span
+                aria-hidden="true"
+                className="intro-letter-glow pointer-events-none select-none absolute inset-0"
+                style={{
+                  color: 'rgba(180, 180, 255, 0.55)',
+                  filter: 'blur(18px)',
+                  opacity: 0.45,
+                }}
+              >
+                {ch}
+              </span>
+              <span className="chrome-leaf relative z-10 inline-block">{ch}</span>
             </span>
           ))}
         </div>
